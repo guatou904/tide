@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#07141e">
+  <title>黄鹏 Huang Peng · 潮汐</title>
+  <meta name="description" content="你好，我是黄鹏。研究肝脏如何重新生长，也把想法做成产品，并认真记录路上的人和光。">
+  <link rel="icon" href="art/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="art/medusa.webp" as="image">
+  <link rel="stylesheet" href="tide.css">
+  <script defer src="sea.js"></script>
+  <script defer src="notebook.js"></script>
+  <script defer src="model.js"></script>
+  <script defer src="depth.js"></script>
+  <link rel="stylesheet" href="journal.css">
+  <script defer src="cells.js"></script>
+  <script defer src="journal.js"></script>
+  <link rel="stylesheet" href="third.css">
+  <script defer src="story.js"></script>
+  <script defer src="tide.js"></script>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="camera" viewBox="0 0 24 24"><path d="M3.5 6.5H7L8.7 4h6.6L17 6.5h3.5a1.7 1.7 0 0 1 1.7 1.7v10A1.8 1.8 0 0 1 20.4 20H3.6a1.8 1.8 0 0 1-1.8-1.8v-10a1.7 1.7 0 0 1 1.7-1.7Z"/><circle cx="12" cy="13" r="4.1"/></symbol>
+ <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 5V4a1.8 1.8 0 0 0-2-1.7H5a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h.3"/></symbol>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+ <symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+ <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M2.5 12h19"/></symbol>
+ <symbol id="pin" viewBox="0 0 24 24"><path d="M19.5 9.6c0 5.4-7.5 12.1-7.5 12.1S4.5 15 4.5 9.6a7.5 7.5 0 1 1 15 0Z"/><circle cx="12" cy="9.5" r="2.55"/></symbol>
+ <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+ <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3"/></symbol>
+ <symbol id="play" viewBox="0 0 24 24"><path d="m7 4 12 8-12 8Z" fill="currentColor"/></symbol>
+</svg>
+<header>
+  <div class="bar">
+    <a href="#home" class="brand"><img src="art/mark.svg" alt="" width="44" height="44">Guatou</a>
+    <nav id="navigation" data-a="网站导航" data-b="Main navigation">
+      <a href="#home" aria-current="location" data-en="Home">首页</a>
+      <a href="#life" data-en="About">关于</a>
+      <a href="#research" data-en="Research">科研</a>
+      <a href="#venture" data-en="Ventures">创业</a>
+      <a href="#photo" data-en="Posters">摄影</a>
+      <a href="#works" data-en="Notes">创作</a>
+      <a href="#contact" data-en="Contact">联系</a>
+    </nav>
+    <div class="actions">
+      <button id="sound" aria-pressed="false" data-a="海洋环境声" data-b="Ocean sound">
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      </button>
+      <span class="divider"></span>
+      <button id="lang" data-a="切换至英语" data-b="Switch to Chinese"><svg><use href="#globe"/></svg><span data-en="中">EN</span></button>
+      <button id="menu" data-a="导航菜单" data-b="Menu" aria-expanded="false" aria-controls="navigation"><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="hero arrival" id="home" aria-labelledby="name" data-specimen="0">
+    <div class="bay-scene" id="bay-scene" aria-hidden="true">
+      <div class="ocean"></div>
+      <img class="bay" src="art/bay.jpg" alt="" fetchpriority="high">
+      <div class="sky">
+        <div class="drift"><img class="creature visible" src="art/medusa.webp" alt="" fetchpriority="high"></div>
+      </div>
+      <canvas class="reflection"></canvas>
+      <canvas class="dust"></canvas>
+    </div>
+    <div class="intro shell">
+      <p class="hello" data-en="Hello, I’m">你好，我是黄鹏</p>
+      <h1 id="name">Huang Peng</h1>
+      <p class="bio" data-en="I study how the liver grows back and turn ideas into products.&lt;br&gt;Along the way, I keep a record of the people and the light.">研究肝脏如何重新生长，也把想法做成产品，<br>并认真记录路上的人和光。</p>
+      <div class="links">
+        <a class="primary" href="#life"><span data-en="About me">认识我</span><svg class="down"><use href="#arrow"/></svg></a>
+        <button class="minor" id="dive" aria-controls="bay-scene">让水母潜下去</button>
+        <button id="resume-open" class="minor" aria-haspopup="dialog"><span data-en="View CV">查看简历</span><svg class="out"><use href="#arrow"/></svg></button>
+      </div>
+    </div>
+    <div class="hero-foot">
+      <div class="location"><svg><use href="#pin"/></svg><span data-en="Shenzhen Bay, CN">中国 · 深圳湾</span><span class="divider"></span><time id="clock"></time></div>
+      <button class="model-link" data-study="0" aria-haspopup="dialog"><span class="target"><svg><use href="#plus"/></svg></span><span data-en="Moon jelly">海月水母</span><em data-en="Play">互动</em></button>
+    </div>
+  </section>
+
+  <section id="life" class="growing" aria-labelledby="life-title" data-specimen="1">
+    <div class="shell rings">
+      <div class="portrait-copy">
+        <p class="kicker">01 / The Huang Peng Index</p>
+        <h2 id="life-title" data-en="A few things that&lt;br&gt;make me &lt;em&gt;me.&lt;/em&gt;">一些让我成为<br><em>我</em>的东西。</h2>
+        <p class="preface"><strong data-en="I’m an ENFP and an idealist.">我是个 ENFP，也是个理想主义者。</strong></p>
+      </div>
+      <div class="shell-view">
+        <div class="drift" aria-hidden="true"><img class="creature visible" src="art/nautilus.webp" alt=""></div>
+        <canvas class="dust" aria-hidden="true"></canvas>
+        <button class="model-link" data-study="1" aria-haspopup="dialog"><span class="target"><svg><use href="#plus"/></svg></span><span data-en="Nautilus">鹦鹉螺</span><em data-en="Play">互动</em></button>
+      </div>
+      <ol class="traits">
+        <li class="trait">
+          <a href="#research">
+            <span class="index-no" aria-hidden="true">01</span>
+            <div><h3>Curiosity<small>好奇心</small></h3><p data-en="I fall hard for subjects I know nothing about and end up chasing the question behind the question.">我很容易对一个陌生领域上头，然后一路追到问题背后的问题。</p></div>
+            <svg class="out" aria-hidden="true"><use href="#arrow"/></svg>
+          </a>
+        </li>
+        <li class="trait">
+          <a href="#venture" data-venture="1">
+            <span class="index-no" aria-hidden="true">02</span>
+            <div><h3>Possibilities<small>可能性</small></h3><p data-en="I’m less drawn to the one right answer than to the question, “Is there another way?”">比起唯一正确的答案，我更容易被“还有没有另一条路”吸引。</p></div>
+            <svg class="out" aria-hidden="true"><use href="#arrow"/></svg>
+          </a>
+        </li>
+        <li class="trait">
+          <a href="#venture" data-venture="3">
+            <span class="index-no" aria-hidden="true">03</span>
+            <div><h3>Making<small>动手做</small></h3><p data-en="I want to do more than take in the world. I’d like to leave something in it that I made myself.">不只消费世界，也想亲手做一点东西留在里面。</p></div>
+            <svg class="out" aria-hidden="true"><use href="#arrow"/></svg>
+          </a>
+        </li>
+        <li class="trait">
+          <a href="#photo">
+            <span class="index-no" aria-hidden="true">04</span>
+            <div><h3>Places<small>地方</small></h3><p data-en="I love cities, roads, the view from a window, the sea, and the ordinary life still unfolding at dusk.">喜欢城市、道路、窗外、海，以及黄昏时仍在发生的普通生活。</p></div>
+            <svg class="out" aria-hidden="true"><use href="#arrow"/></svg>
+          </a>
+        </li>
+        <li class="trait">
+          <a href="#works">
+            <span class="index-no" aria-hidden="true">05</span>
+            <div><h3>Stories<small>故事</small></h3><p data-en="I like keeping a record of things and turning complicated ideas into stories people can follow.">喜欢记录，也喜欢把复杂的事情讲成人能听懂的故事。</p></div>
+            <svg class="out" aria-hidden="true"><use href="#arrow"/></svg>
+          </a>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="research" class="section shell chapter" aria-labelledby="research-title">
+    <div class="research-grid">
+      <div>
+        <p class="kicker">02 / Research</p>
+        <h2 id="research-title" data-en="How does a liver grow back?">肝脏如何再生？</h2>
+        <p class="lead" data-en="If I could film a liver growing back, where would I point the camera for the opening shot? I want to find the first cells to change and locate them within the liver lobule.">如果把肝脏再生的过程拍成一部电影，第一个镜头该对准哪里？我想知道，哪些细胞最先有了动静，它们又在肝小叶的什么位置。</p>
+        <p class="lead" data-en="For my master’s in Basic Medicine at Shenzhen University, I study HSD17B13 in liver regeneration. I put tissue sections from different time points alongside single-cell, spatial transcriptomic, proteomic and metabolic profiles. Where the curve bends, what can I see in the tissue?">在深圳大学读研，我的课题围绕 HSD17B13 展开。我把不同时间点的组织切片排开，和单细胞、空间转录组、蛋白质组及代谢组数据对着看。曲线在这里拐了个弯，切片里又发生了什么？</p>
+      </div>
+      <figure class="glass">
+        <canvas id="cells" role="img" data-a="程序生成的细胞形态示意" data-b="Procedurally illustrated cellular tissue"></canvas>
+        <figcaption><span data-en="Liver lobule study">肝小叶概念图</span><small data-en="Generative illustration · No sample data">程序绘制 · 非实验数据</small></figcaption>
+      </figure>
+    </div>
+    <div class="steps">
+      <div><small>2020 — 2024</small><h3 data-en="Henan Medical University · Medical Laboratory Technology">河南医药大学 · 医学检验技术</h3></div>
+      <div><small>2024.09</small><h3 data-en="Shenzhen University · Basic Medicine">深圳大学 · 基础医学</h3></div>
+      <div><small>2026.07</small><h3 data-en="BGI Research · Bioinformatics">华大生命科学研究院 · 生信实习</h3></div>
+    </div>
+  </section>
+
+  <section id="venture" class="section shell chapter" aria-labelledby="venture-title">
+    <div class="heading">
+      <div><p class="kicker">03 / Ventures</p><h2 id="venture-title" data-en="What if we built it?">要不，做出来试试？</h2></div>
+      <p data-en="As an undergraduate I led a team that won bronze in our university’s Challenge Cup with a business plan for a nanomaterial. Years later, when we launched Hseek, the people I most wanted to hear from were the students who tried it.">本科时，我带队把一个纳米材料课题写成创业计划，拿了校级「挑战杯」铜奖。几年后，哈机觅上线了。比起站在台上答辩，我更好奇同学们用完以后会说什么。</p>
+    </div>
+    <div class="ventures">
+      <div class="venture-switch" role="group" data-a="选择创业项目" data-b="Choose a project">
+        <button data-project="0" aria-pressed="true">Hseek<span data-en="Campus matching">哈机觅</span></button>
+        <button data-project="1" aria-pressed="false">InkFlow<span data-en="Reading">墨影</span></button>
+        <button data-project="2" aria-pressed="false">SeeMe<span data-en="Identity">见我</span></button>
+        <button data-project="3" aria-pressed="false">Absurd Lab<span data-en="Games &amp; community">荒诞实验室</span></button>
+        <button data-project="4" aria-pressed="false"><span data-en="Xingyuan">行远</span><span data-en="Career">个人生涯平台</span></button>
+        <button data-project="5" aria-pressed="false">BatchLens Bio</button>
+      </div>
+      <div class="venture-pane" data-current="0">
+        <div class="print" aria-hidden="true">
+          <canvas id="print-art"></canvas>
+          <span class="print-label">Hseek</span>
+          <div class="print-base"><small>HP / 01</small><small>2026.03 — 04</small></div>
+        </div>
+        <div class="venture-copy" aria-live="polite">
+          <div class="status"></div><h3></h3><p></p><p></p><div class="milestones"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="photo" class="section shell chapter album" aria-labelledby="photo-title">
+    <div class="heading">
+      <div><p class="kicker">04 / Photography</p><h2 id="photo-title" data-en="Places in print">把远方印成海报</h2></div>
+      <p class="album-line" data-en="Streetlights in Shanwei, flames by the pitch in Hong Kong, a child held high by Shenzhen Bay.">汕尾街头刚亮起的灯，香港球场边腾起的火光，深圳湾边被高高抱起的小孩。</p>
+    </div>
+    <div class="contact-sheet" data-gallery="poster" aria-live="polite"></div>
+    <div class="shelf-foot">
+      <button id="show-all" class="plain" aria-expanded="false"><span></span><svg><use href="#plus"/></svg></button>
+      <div class="pages">
+        <span class="page-counter"></span>
+        <button class="circle" id="gallery-left" data-a="上一组" data-b="Previous set"><svg class="left"><use href="#arrow"/></svg></button>
+        <button class="circle" id="gallery-right" data-a="下一组" data-b="Next set"><svg><use href="#arrow"/></svg></button>
+      </div>
+    </div>
+  </section>
+  <section id="works" class="section shell chapter studio" aria-labelledby="works-title">
+    <div class="heading">
+      <div><p class="kicker">05 / Notebook</p><h2 id="works-title" data-en="Words &amp; experiments">文字与创作</h2></div>
+      <p data-en="I started writing about the rain in Hanzhong and found myself back in Pingdingshan. Turn back four years, and a stray dog is still following me along the Damai River.">写汉中的雨，写着写着就写回了平顶山。再往前翻四年，一只流浪狗还在大麦河边跟着我。</p>
+    </div>
+    <div id="entries"></div>
+    <div class="model-rack">
+      <button data-study="0" aria-haspopup="dialog"><img src="art/medusa.webp" alt=""><span><b data-en="Moon jelly">海月水母</b><small data-en="Bell &amp; pulse">伞盖与搏动</small></span><svg><use href="#plus"/></svg></button>
+      <button data-study="1" aria-haspopup="dialog"><img src="art/nautilus.webp" alt=""><span><b data-en="Nautilus">鹦鹉螺</b><small data-en="Shell growth">螺线与生长</small></span><svg><use href="#plus"/></svg></button>
+      <button data-study="2" aria-haspopup="dialog"><img src="art/ray.webp" alt=""><span><b data-en="Manta ray">蝠鲼</b><small data-en="Wing motion">振幅与相位</small></span><svg><use href="#plus"/></svg></button>
+    </div>
+  </section>
+
+  <section id="contact" data-specimen="2" aria-labelledby="contact-title">
+    <div class="drift" aria-hidden="true"><img class="creature visible" src="art/ray.webp" alt=""></div>
+    <canvas class="dust" aria-hidden="true"></canvas>
+    <div class="shell address-book">
+      <div class="address">
+        <p class="kicker">06 / Contact</p>
+        <h2 id="contact-title" data-en="Let’s talk">来聊聊</h2>
+        <p data-en="If you have an idea and need someone to think it through with, drop me a line.&lt;br&gt;I’m always up for a chat about photography or Manchester United, too.">如果你也有件事想做，正好缺个人一起琢磨，欢迎写信给我。<br>聊摄影、聊曼联也行。</p>
+        <div class="direct">
+          <a href="mailto:guatouhuang@gmail.com">guatouhuang@gmail.com<svg class="out"><use href="#arrow"/></svg></a>
+          <a href="tel:+8619006653760">+86 190 0665 3760<svg class="out"><use href="#arrow"/></svg></a>
+        </div>
+        <div class="handles">
+          <button data-copy="95659820413"><span data-en="RED · Photos">摄影小红书</span><b>95659820413</b><svg><use href="#copy"/></svg></button>
+          <button data-copy="弗兰基_德容"><span>Bilibili</span><b>弗兰基_德容</b><svg><use href="#copy"/></svg></button>
+          <button data-copy="hgtdwxh"><span data-en="WeChat">微信</span><b>hgtdwxh</b><svg><use href="#copy"/></svg></button>
+          <button data-copy="光谷码头"><span data-en="WeChat channel">微信公众号</span><b>光谷码头</b><svg><use href="#copy"/></svg></button>
+        </div>
+        <button class="minor" data-resume aria-haspopup="dialog"><span data-en="CV for collaborators &amp; recruiters">合作与招聘 · 查看简历</span><svg class="out"><use href="#arrow"/></svg></button>
+      </div>
+      <button class="model-link" data-study="2" aria-haspopup="dialog"><span class="target"><svg><use href="#plus"/></svg></span><span data-en="Manta ray">蝠鲼</span><em data-en="Play">互动</em></button>
+    </div>
+  </section>
+</main>
+<footer class="shell">
+  <small>© 2026 Huang Peng</small>
+  <a class="github" href="https://github.com/guatou904" target="_blank" rel="noopener noreferrer">GitHub · @guatou904 <svg class="out"><use href="#arrow"/></svg></a>
+  <div><button id="motion" aria-pressed="false" data-a="暂停动态效果" data-b="Pause motion"><svg><use href="#pause"/></svg><span data-en="Pause motion">暂停动态</span></button>
+  <a class="circle" href="#home" data-a="回到顶部" data-b="Back to top"><svg class="up"><use href="#arrow"/></svg></a></div>
+</footer>
+<dialog id="resume" aria-labelledby="resume-title">
+  <button class="close circle" data-a="关闭简历" data-b="Close CV"><svg><use href="#plus"/></svg></button>
+  <div class="one-minute">
+    <p class="kicker" data-en="For collaborators &amp; recruiters">一分钟了解我 / 合作与招聘</p>
+    <h2 id="resume-title" data-en="Huang Peng">黄鹏 <em>Huang Peng</em></h2>
+    <p class="summary" data-en="I’m a master’s student in Basic Medicine at Shenzhen University, specialising in biochemistry and molecular medicine. I study liver regeneration and build tools with friends for problems we run into on campus and in the lab.">基础医学硕士在读，方向是生物化学及分子医学。我研究肝再生与代谢，也做科研工具和校园产品。</p>
+    <dl>
+      <dt data-en="Education">教育</dt><dd data-en="Shenzhen University · Basic Medicine, 2024–present&lt;br&gt;Henan Medical University · Medical Laboratory Technology, 2020–2024">深圳大学 · 基础医学硕士在读，2024 至今<br>河南医药大学 · 医学检验技术本科，2020–2024</dd>
+      <dt data-en="Experience">实习</dt><dd data-en="Bioinformatics at BGI Research · Clinical laboratory rotations">深圳华大生命科学研究院生物信息学实习、医院检验科轮转</dd>
+      <dt data-en="Research">科研</dt><dd data-en="Liver regeneration · Metabolism · Single-cell and spatial transcriptomics">肝再生与代谢、单细胞和空间转录组、多组学数据分析</dd>
+      <dt data-en="Tools">工具</dt><dd>Python · R · Scanpy · StereoPy · Seurat</dd>
+      <dt data-en="Products">产品</dt><dd data-en="Hseek, InkFlow, SeeMe, Absurd Lab, Xingyuan and BatchLens Bio">哈机觅、墨影、见我、荒诞实验室（Absurd&nbsp;Lab）、行远、BatchLens Bio</dd>
+    </dl>
+    <p class="cv-notice" data-en="Most of the text in the public PDF is covered for privacy.">公开版已遮盖大部分内容，可邮件索取完整版。</p>
+    <div class="links">
+      <a class="primary" id="full-cv" href="Huang-Peng-CV.pdf" target="_blank" rel="noopener"><span data-en="Redacted CV · PDF">简历覆盖版 · PDF</span><svg class="out"><use href="#arrow"/></svg></a>
+      <a class="minor" id="save-cv" href="Huang-Peng-CV.pdf" download="Huang-Peng-CV.pdf"><span data-en="Download CV">下载覆盖版</span><svg><use href="#download"/></svg></a>
+      <a class="minor" href="mailto:guatouhuang@gmail.com"><span data-en="Request full CV">邮件索取完整版</span><svg class="out"><use href="#arrow"/></svg></a>
+    </div>
+  </div>
+</dialog>
+<dialog id="lightbox" aria-labelledby="caption-name">
+  <button class="close circle" data-a="关闭海报" data-b="Close poster"><svg><use href="#plus"/></svg></button>
+  <div class="photo-stage"><img alt="" id="large-photo"></div>
+  <div class="photo-bar">
+    <div class="caption"><h3 id="caption-name"></h3><span id="caption-data"></span></div>
+    <div class="pagination"><span id="frame" aria-live="polite"></span>
+      <button class="circle" id="photo-prev" data-a="上一张海报" data-b="Previous poster"><svg class="left"><use href="#arrow"/></svg></button>
+      <button class="circle" id="photo-next" data-a="下一张海报" data-b="Next poster"><svg><use href="#arrow"/></svg></button>
+    </div>
+  </div>
+</dialog>
+<dialog id="study" aria-labelledby="study-name">
+  <button class="close circle" data-a="关闭" data-b="Close"><svg><use href="#plus"/></svg></button>
+  <div class="lab">
+    <div class="plot">
+      <canvas id="live"></canvas>
+      <button class="circle" id="freeze"><svg><use href="#pause"/></svg></button>
+    </div>
+    <div class="setup">
+      <p class="kicker" id="study-num"></p>
+      <h2 id="study-name"></h2>
+      <p class="story"></p>
+      <p class="equation"></p>
+      <div id="controls"></div>
+      <div class="lab-actions">
+        <button class="primary" id="export"><span data-en="Save image">保存图像</span><svg><use href="#download"/></svg></button>
+        <button class="plain" id="reset" data-en="Reset">恢复默认</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+<dialog id="reading" aria-labelledby="note-name">
+  <div class="reader-head">
+    <p class="kicker"></p>
+    <button class="close circle" data-a="关闭" data-b="Close"><svg><use href="#plus"/></svg></button>
+  </div>
+  <article>
+    <h2 id="note-name"></h2>
+    <div class="dateline">
+      <time></time>
+      <button id="note-translate"></button>
+    </div>
+    <div id="prose"></div>
+    <button class="plain" id="next-note"><span></span><svg><use href="#arrow"/></svg></button>
+  </article>
+</dialog>
+<div role="status" id="toast"></div>
+</body>
+</html>
